@@ -17,13 +17,14 @@ uv run python -m study.pipeline --config configs/dev.yaml   # run on the synthet
 - `src/study/`: package code (cleaning, models, figures)
 - `notebooks/`: exploratory only; nothing in `src/` may import from here
 - `configs/`: YAML run configs; `dev.yaml` uses `data/sample/`
-- `data/raw/`: original data. **Read-only. Never modify, move, or delete.**
 - `data/sample/`: small synthetic dataset safe for tests and demos
+- Real participant data lives **outside this repository** (on approved storage named in the data management plan),
+  so the agent can't read it. This file is a reminder, not a safeguard.
 - `outputs/`: generated figures and tables (git-ignored)
 
 ## Data boundaries
-- Do not open, print, copy, or upload files under `data/raw/` or `data/restricted/`.
-  Use `data/sample/` for development and tests.
+- Never ask for, open, or copy real participant data into this folder. Use `data/sample/` for development and tests.
+- Use the minimum data needed for any task.
 - Never write participant IDs, names, or dates of birth to logs, outputs, or test fixtures.
 - Do not download external datasets without asking.
 
